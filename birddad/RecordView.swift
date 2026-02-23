@@ -11,6 +11,8 @@ struct RecordView: View {
     
     var body: some View {
         RecordingButton()
+            .font(.system(size: 20))
+            .foregroundColor(.primary)
     }
 }
 

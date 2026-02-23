@@ -19,6 +19,7 @@
 		6F0DB63D2571EE5100232742 /* RecordingsList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F0DB63C2571EE5100232742 /* RecordingsList.swift */; };
 		6F0DB6422571FBAA00232742 /* RecordingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F0DB6412571FBAA00232742 /* RecordingViewController.swift */; };
 		6F0DB6472572027D00232742 /* RecordingButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F0DB6462572027D00232742 /* RecordingButton.swift */; };
+		6F2FAFB2257B3EF300E32A02 /* DataModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F2FAFB1257B3EF300E32A02 /* DataModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,6 +58,7 @@
 		6F0DB63C2571EE5100232742 /* RecordingsList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingsList.swift; sourceTree = "<group>"; };
 		6F0DB6412571FBAA00232742 /* RecordingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingViewController.swift; sourceTree = "<group>"; };
 		6F0DB6462572027D00232742 /* RecordingButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingButton.swift; sourceTree = "<group>"; };
+		6F2FAFB1257B3EF300E32A02 /* DataModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -115,6 +117,7 @@
 				6F0DB6412571FBAA00232742 /* RecordingViewController.swift */,
 				6F0DB6462572027D00232742 /* RecordingButton.swift */,
 				6F0DB593256F25FE00232742 /* AudioModel.swift */,
+				6F2FAFB1257B3EF300E32A02 /* DataModel.swift */,
 				6F0DB569256F25BF00232742 /* Assets.xcassets */,
 				6F0DB56E256F25BF00232742 /* Info.plist */,
 				6F0DB56B256F25BF00232742 /* Preview Content */,
@@ -283,6 +286,7 @@
 				6F0DB6472572027D00232742 /* RecordingButton.swift in Sources */,
 				6F0DB63D2571EE5100232742 /* RecordingsList.swift in Sources */,
 				6F0DB566256F25BE00232742 /* birddadApp.swift in Sources */,
+				6F2FAFB2257B3EF300E32A02 /* DataModel.swift in Sources */,
 				6F0DB6422571FBAA00232742 /* RecordingViewController.swift in Sources */,
 				6F0DB594256F25FE00232742 /* AudioModel.swift in Sources */,
 			);

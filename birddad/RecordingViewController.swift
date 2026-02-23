@@ -9,7 +9,7 @@ import Foundation
 import AVFoundation
 import UIKit
 
-class RecordingViewController: UIViewController, AVAudioRecorderDelegate {
+class RecordingViewController: UIViewController, AVAudioRecorderDelegate, ObservableObject {
     
     var recordButton: UIButton!
     var recordingSession: AVAudioSession!
@@ -38,15 +38,16 @@ class RecordingViewController: UIViewController, AVAudioRecorderDelegate {
     }
     
     func loadRecordingUI() {
-        recordButton = UIButton(frame: CGRect(x: 64, y: 64, width: 128, height: 64))
+        recordButton = UIButton(frame: CGRect(x: 0, y: 0, width: 256, height: 128))
         recordButton.setTitle("Tap to Record", for: .normal)
-        recordButton.titleLabel?.font = UIFont.preferredFont(forTextStyle: .title1)
+        recordButton.titleLabel?.font = UIFont.preferredFont(forTextStyle: .body)
+        recordButton.setTitleColor(.systemBlue, for: .normal)
         recordButton.addTarget(self, action: #selector(recordTapped), for: .touchUpInside)
         view.addSubview(recordButton)
     }
     
     func startRecording() {
-        let audioFilename = getDocumentsDirectory().appendingPathComponent("recording.m4a")
+        let audioFilename = getDocumentsDirectory().appendingPathComponent("\(UUID()).m4a") //TODO: Populate with date
 
         let settings = [
             AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
@@ -74,6 +75,7 @@ class RecordingViewController: UIViewController, AVAudioRecorderDelegate {
     func finishRecording(success: Bool) {
         audioRecorder.stop()
         audioRecorder = nil
+        
 
         if success {
             recordButton.setTitle("Tap to Re-record", for: .normal)
@@ -88,6 +90,11 @@ class RecordingViewController: UIViewController, AVAudioRecorderDelegate {
             startRecording()
         } else {
             finishRecording(success: true)
+            do {
+                try recordingSession.setMode(.default) //TODO: prevent session from lowering output volume
+            } catch {
+                print("Error ending recording session")
+            }
         }
     }
     

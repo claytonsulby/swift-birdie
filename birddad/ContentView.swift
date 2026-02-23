@@ -30,15 +30,15 @@ struct ContentView: View {
                     VStack{
                         Spacer()
                         
-                        withAnimation {
-                            Text("Tap birdie to play sounds!")
-                                .opacity(opacity)
-                                .onReceive(timer) { _ in
+                        Text("Tap birdie to play sounds!")
+                            .opacity(opacity)
+                            .onReceive(timer) { _ in
+                                withAnimation{
                                     opacity = 1.0
                                 }
-                        }
+                            }
                         
-                        birddad
+                        birddad //FIXME: reset bird image view when player stops
                             .resizable()
                             .frame(width: geometry.size.width, height: geometry.size.width, alignment: .center)
                             .onTapGesture {
@@ -50,6 +50,7 @@ struct ContentView: View {
                             NavigationLink("Recordings", destination: RecordingsList())
                                 .padding()
                                 .background(RoundedRectangle(cornerRadius: 15).opacity(0.2))
+                                .disabled((audioModel.fileURLs ?? []) == [])
                             NavigationLink("Record", destination: RecordView())
                                 .padding()
                                 .background(RoundedRectangle(cornerRadius: 15).opacity(0.2))
